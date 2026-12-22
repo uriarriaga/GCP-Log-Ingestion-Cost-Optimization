@@ -1,5 +1,6 @@
 # GCP Log Ingestion Cost Optimization
 
+[![CI](https://github.com/uriarriaga/GCP-Log-Ingestion-Cost-Optimization/actions/workflows/ci.yml/badge.svg)](https://github.com/uriarriaga/GCP-Log-Ingestion-Cost-Optimization/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Practical BigQuery queries, zero-dependency `gcloud` Bash scripts, and a Terraform starter module to measure, filter, and optimize Google Cloud Logging ingestion and retention costs.
@@ -102,7 +103,7 @@ terraform apply
 
 ## Roadmap
 
-- Dependency manifest & CI checks (`shellcheck`, `terraform validate`) — tracked in [#4](https://github.com/uriarriaga/GCP-Log-Ingestion-Cost-Optimization/issues/4)
+- ~~Dependency manifest & CI checks (`shellcheck`, `terraform validate`)~~ — implemented via GitHub Actions ([#4](https://github.com/uriarriaga/GCP-Log-Ingestion-Cost-Optimization/issues/4))
 - Optional Python analyzer helper for multi-project reporting — tracked in [#6](https://github.com/uriarriaga/GCP-Log-Ingestion-Cost-Optimization/issues/6)
 
 ## Contributing
