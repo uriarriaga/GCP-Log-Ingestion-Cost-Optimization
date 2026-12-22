@@ -1,0 +1,26 @@
+project_id                    = "your-gcp-project-id"
+location                      = "global"
+default_bucket_retention_days = 30
+
+# Start with disabled = true to review before enforcing in production.
+exclusions = {
+  exclude-health-checks = {
+    description = "Exclude GoogleHC and kube-probe health check logs"
+    filter      = "(httpRequest.userAgent:\"GoogleHC\" OR httpRequest.userAgent:\"kube-probe\") AND NOT logName:\"cloudaudit.googleapis.com\""
+    disabled    = false
+  }
+  exclude-debug-logs = {
+    description = "Exclude DEBUG severity logs from default ingestion"
+    filter      = "severity=DEBUG AND NOT logName:\"cloudaudit.googleapis.com\""
+    disabled    = false
+  }
+  exclude-lb-2xx = {
+    description = "Exclude HTTP 2xx load balancer request logs"
+    filter      = "resource.type=\"http_load_balancer\" AND httpRequest.status>=200 AND httpRequest.status<300"
+    disabled    = true
+  }
+}
+
+# Optional: route long-term logs to a Cloud Storage bucket instead of extended Log Bucket retention.
+enable_gcs_archive_sink = false
+archive_bucket_name     = ""
